@@ -61,7 +61,9 @@ class mod_realtimequiz_mod_form extends moodleform_mod {
         $mform->setDefault('questiontime', 30);
         $mform->setType('questiontime', PARAM_INT);
         $mform->addHelpButton('questiontime', 'questiontime', 'realtimequiz');
-
+        $mform->addElement('selectyesno', 'shuffleanswers', get_string('shuffleanswers', 'realtimequiz'));
+        $mform->setDefault('shuffleanswers', 0);
+        $mform->addHelpButton('shuffleanswers', 'shuffleanswers', 'realtimequiz');
         // Add standard elements, common to all modules.
         $this->standard_coursemodule_elements();
 

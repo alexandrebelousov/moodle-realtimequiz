@@ -110,6 +110,28 @@ function xmldb_realtimequiz_upgrade($oldversion) {
         // Realtimequiz savepoint reached.
         upgrade_mod_savepoint(true, 2012102101, 'realtimequiz');
     }
+    if ($oldversion < 2026092501) {
+        // Define field shuffleanswers to be added to realtimequiz.
+        $table = new xmldb_table('realtimequiz');
+        $field = new xmldb_field(
+            'shuffleanswers',
+            XMLDB_TYPE_INTEGER,
+            '1',
+            null,
+            XMLDB_NOTNULL,
+            null,
+            '0',
+            'questionresult'
+        );
+
+        // Conditionally launch add field shuffleanswers.
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        // Realtimequiz savepoint reached.
+        upgrade_mod_savepoint(true, 2026092501, 'realtimequiz');
+    }
 
     return true;
 }

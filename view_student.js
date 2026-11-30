@@ -27,6 +27,8 @@ realtimequiz.questionviewinitialised = false;
 
 realtimequiz.markedquestions = 0;
 
+realtimequiz.shuffleanswers = false;
+
 realtimequiz.image = [];
 realtimequiz.text = [];
 
@@ -92,7 +94,9 @@ function realtimequiz_set_siteroot(url) {
 function realtimequiz_set_running(running) {
     realtimequiz.alreadyrunning = running;
 }
-
+function realtimequiz_set_shuffleanswers(shuffle) {
+    realtimequiz.shuffleanswers = shuffle;
+}
 /**************************************************
  * Set up the basic layout of the student view
  **************************************************/
@@ -190,10 +194,29 @@ function realtimequiz_set_question() {
     }
 
     var answers = realtimequiz.questionxml.getElementsByTagName('answer');
+
+    // Shuffle answers for students, if enabled.
+    if (realtimequiz.shuffleanswers && !realtimequiz.controlquiz) {
+        var answersArray = [];
+        for (var i = 0; i < answers.length; i++) {
+            answersArray.push(answers[i]);
+        }
+        // Fisher-Yates shuffle.
+        for (var i = answersArray.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var temp = answersArray[i];
+            answersArray[i] = answersArray[j];
+            answersArray[j] = temp;
+        }
+        answers = answersArray;
+    }
+
     realtimequiz_clear_answers();
     for (var i = 0; i < answers.length; i++) {
         realtimequiz_set_answer(parseInt(answers[i].getAttribute('id')), node_text(answers[i]), i + 1);
     }
+
+
     realtimequiz.givenanswer = false;
     realtimequiz.myanswer = -1;
     realtimequiz_start_timer(parseInt(node_text(realtimequiz.questionxml.getElementsByTagName('questiontime').item(0))), false);

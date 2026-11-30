@@ -96,6 +96,7 @@ echo $OUTPUT->box_start('generalbox boxwidthwide boxaligncenter realtimequizbox'
         realtimequiz_set_coursepage('<?php echo "$CFG->wwwroot/course/view.php?id=$course->id"; ?>');
         realtimequiz_set_siteroot('<?php echo "$CFG->wwwroot"; ?>');
         realtimequiz_set_running(<?php echo(realtimequiz_is_running($quizstatus) ? 'true' : 'false'); ?>);
+        realtimequiz_set_shuffleanswers(<?php echo !empty($realtimequiz->shuffleanswers) ? 'true' : 'false'; ?>);
 
         realtimequiz_set_image('tick', "<?php echo $tickimg ?>");
         realtimequiz_set_image('cross', "<?php echo $crossimg ?>");

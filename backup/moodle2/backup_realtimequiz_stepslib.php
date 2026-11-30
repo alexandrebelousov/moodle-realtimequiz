@@ -44,7 +44,7 @@ class backup_realtimequiz_activity_structure_step extends backup_activity_struct
         // Define each element separated.
 
         $realtimequiz = new backup_nested_element('realtimequiz', ['id'], [
-            'name', 'intro', 'introformat', 'timecreated', 'timemodified', 'questiontime',
+            'name', 'intro', 'introformat', 'timecreated', 'timemodified', 'questiontime','shuffleanswers',
         ]);
 
         $sessions = new backup_nested_element('sessions');

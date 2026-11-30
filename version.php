@@ -28,5 +28,5 @@ $plugin->version = 2026092500;  // The current module version (Date: YYYYMMDDXX)
 $plugin->requires = 2022112800; // Moodle 4.1.0.
 $plugin->component = 'mod_realtimequiz';
 $plugin->maturity = MATURITY_STABLE;
-$plugin->release = '4.1.0.4';
+$plugin->release = '4.1.0.5';
 $plugin->supported = [401, 503];
